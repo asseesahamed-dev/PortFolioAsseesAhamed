@@ -112,6 +112,151 @@ body {
     0 12px 26px rgba(18, 18, 18, 0.16);
 }
 
+/* Deep 3D portrait ambient animations (active on mobile & desktop, respects reduced motion) */
+@keyframes portraitFloat3D {
+  0%,
+  100% {
+    transform: rotateX(2.5deg) rotateY(-4deg) translate3d(0, 0px, 0);
+  }
+  25% {
+    transform: rotateX(-2deg) rotateY(3.5deg) translate3d(0, -8px, 0);
+  }
+  50% {
+    transform: rotateX(-3.2deg) rotateY(5deg) translate3d(0, -12px, 0);
+  }
+  75% {
+    transform: rotateX(1.8deg) rotateY(-2.5deg) translate3d(0, -5px, 0);
+  }
+}
+
+.animate-portrait-3d {
+  animation: portraitFloat3D 7.8s ease-in-out infinite;
+}
+
+@keyframes photoBreath {
+  0%,
+  100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.065);
+  }
+}
+
+.animate-photo-breath {
+  animation: photoBreath 9.5s ease-in-out infinite;
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.48;
+  }
+  38% {
+    opacity: 0.48;
+  }
+  52% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 6.8s ease-in-out infinite;
+}
+
+@keyframes haloPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-halo-pulse {
+  animation: haloPulse 5.2s ease-in-out infinite;
+}
+
+@keyframes ringDrift {
+  0%,
+  100% {
+    transform: translateZ(-22px) rotate(-1.5deg) scale(1);
+  }
+  50% {
+    transform: translateZ(-22px) rotate(1.5deg) scale(1.025);
+  }
+}
+
+.animate-ring-drift {
+  animation: ringDrift 8.6s ease-in-out infinite;
+}
+
+@keyframes orbitSlowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSlowSpin 22s linear infinite;
+}
+
+@keyframes satelliteBobA {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 44px);
+  }
+  50% {
+    transform: translate3d(0, -8px, 44px);
+  }
+}
+
+@keyframes satelliteBobB {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 52px);
+  }
+  50% {
+    transform: translate3d(0, 7px, 52px);
+  }
+}
+
+@keyframes satelliteBobC {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 34px);
+  }
+  50% {
+    transform: translate3d(0, -6px, 34px);
+  }
+}
+
+.animate-sat-a {
+  animation: satelliteBobA 4.6s ease-in-out infinite;
+}
+
+.animate-sat-b {
+  animation: satelliteBobB 5.4s ease-in-out infinite;
+}
+
+.animate-sat-c {
+  animation: satelliteBobC 6.1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
