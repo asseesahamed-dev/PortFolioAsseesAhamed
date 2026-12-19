@@ -1,5 +1,6 @@
 import { Float } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
+import { Pause, Play } from 'lucide-react';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { resolveAsset } from '../../data/assets';
@@ -138,12 +139,15 @@ export function ProjectStage3D({
   const [inView, setInView] = useState(forceMount);
   const [contextLost, setContextLost] = useState(false);
 
+  const defaultRate = project.videoPlaybackRate ?? 1;
+  const [speed, setSpeed] = useState(defaultRate);
+  const [isPaused, setIsPaused] = useState(false);
+
   const showVideo = Boolean(bundledVideo) && !videoFailed;
   const showImage = !showVideo && Boolean(bundledThumb) && !loadFailed;
   const hasMedia = showVideo || showImage;
-  const playbackRate = project.videoPlaybackRate ?? 1;
 
-  // Enforce silent playback and target speed (e.g., 2.00x) reliably across browsers
+  // Enforce silent playback and active speed (defaults to 2.00x) reliably across browsers
   useEffect(() => {
     const video = videoRef.current;
     if (!showVideo || !video) return;
@@ -152,8 +156,8 @@ export function ProjectStage3D({
       video.defaultMuted = true;
       video.muted = true;
       video.volume = 0;
-      if (video.playbackRate !== playbackRate) {
-        video.playbackRate = playbackRate;
+      if (video.playbackRate !== speed) {
+        video.playbackRate = speed;
       }
     };
 
@@ -164,11 +168,15 @@ export function ProjectStage3D({
     video.addEventListener('ratechange', enforcePlayback);
     video.addEventListener('volumechange', enforcePlayback);
 
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Ignore autoplay promise rejection if browser delays playback until interaction
-      });
+    if (isPaused) {
+      video.pause();
+    } else {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Ignore autoplay promise rejection if browser delays playback until interaction
+        });
+      }
     }
 
     return () => {
@@ -178,7 +186,7 @@ export function ProjectStage3D({
       video.removeEventListener('ratechange', enforcePlayback);
       video.removeEventListener('volumechange', enforcePlayback);
     };
-  }, [showVideo, bundledVideo, playbackRate]);
+  }, [showVideo, bundledVideo, speed, isPaused]);
 
   // Mount WebGL canvas only when near the viewport to stay safely under browser WebGL context caps
   useEffect(() => {
@@ -220,19 +228,47 @@ export function ProjectStage3D({
       />
 
       {showVideo ? (
-        <video
-          ref={videoRef}
-          src={bundledVideo}
-          poster={bundledThumb}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-label={`${project.title} demo video`}
-          onError={() => setVideoFailed(true)}
-          className="h-full w-full object-cover"
-        />
+        <>
+          <video
+            ref={videoRef}
+            src={bundledVideo}
+            poster={bundledThumb}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onClick={() => setIsPaused((p) => !p)}
+            aria-label={`${project.title} demo video`}
+            onError={() => setVideoFailed(true)}
+            className="h-full w-full cursor-pointer object-cover"
+          />
+          {/* Minimal Mobile-Friendly Playback Micro-Controls (always muted!) */}
+          <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsPaused((p) => !p);
+              }}
+              aria-label={isPaused ? 'Play demo video' : 'Pause demo video'}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition hover:border-orange-400 hover:bg-orange-500 active:scale-95"
+            >
+              {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSpeed((s) => (s === 2 ? 1 : 2));
+              }}
+              aria-label={`Toggle playback speed (currently ${speed}x)`}
+              className="inline-flex h-8 items-center justify-center rounded-full border border-white/20 bg-black/60 px-2.5 font-mono text-[10px] font-semibold text-white backdrop-blur-md transition hover:border-orange-400 hover:bg-orange-500 active:scale-95"
+            >
+              {speed}.0x
+            </button>
+          </div>
+        </>
       ) : showImage ? (
         <img
           src={bundledThumb}

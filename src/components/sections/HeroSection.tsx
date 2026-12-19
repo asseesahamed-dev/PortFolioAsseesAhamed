@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDownRight, Download, Mail, Sparkles } from 'lucide-react';
+import { ArrowDownRight, Check, Download, Mail, Share2, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../../data/portfolio';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
@@ -20,6 +20,27 @@ const ROTATING_FOCUS = [
 
 const HEADLINE_WORDS = ['Building', 'Ideas', 'Into', 'Intelligent', 'Digital', 'Experiences.'];
 
+const HERO_FACTS = [
+  {
+    id: 'degree',
+    label: 'Degree',
+    value: 'B.E. CSE (2023–2027)',
+    detail: 'J.J College Of Engineering And Technology · Higher Secondary CS: 82%',
+  },
+  {
+    id: 'cgpa',
+    label: 'Academic CGPA',
+    value: '8.33 · Anna Univ.',
+    detail: 'Trichy, Tamil Nadu · Core focus: OOP, DBMS, Data Structures & Networks',
+  },
+  {
+    id: 'focus',
+    label: 'Focus Areas',
+    value: 'AI/ML · Full-Stack',
+    detail: 'Java · Python · React · TensorFlow · Generative AI · RAG · AWS · Supabase',
+  },
+];
+
 interface HeroSectionProps {
   onNavigate: (id: string) => void;
 }
@@ -30,6 +51,31 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   const reducedMotion = useReducedMotionPreference();
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [focusIdx, setFocusIdx] = useState(0);
+  const [activeFactId, setActiveFactId] = useState<string | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href.split('#')[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${PROFILE.name} — Developer Portfolio`,
+          text: PROFILE.heroHeadline,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // User canceled native share or browser blocked; fall through to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      setLinkCopied(false);
+    }
+  };
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current || !portraitWrapRef.current) return;
@@ -206,33 +252,76 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               <Download className="h-4 w-4" />
               Download Resume
             </MagneticButton>
+
+            <button
+              type="button"
+              onClick={handleShare}
+              aria-label="Share or copy portfolio link"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white/80 px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-wider text-ink backdrop-blur-md transition hover:border-orange-500 hover:text-orange-600 active:scale-95"
+            >
+              {linkCopied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <Share2 className="h-3.5 w-3.5 text-orange-500" />
+                  Share
+                </>
+              )}
+            </button>
           </motion.div>
 
-          {/* Grounded Resume Facts Strip */}
+          {/* Interactive Grounded Resume Facts Strip (tap/click to expand details on mobile & laptop) */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.82 }}
-            className="mt-12 grid max-w-xl grid-cols-2 gap-6 border-t border-border pt-6 sm:grid-cols-3"
+            className="mt-10 max-w-xl border-t border-border pt-5 sm:mt-12 sm:pt-6"
           >
-            {[
-              { label: 'Degree', value: 'B.E. CSE (2023–2027)' },
-              { label: 'Academic CGPA', value: '8.33 · Anna Univ.' },
-              { label: 'Focus Areas', value: 'AI/ML · Full-Stack' },
-            ].map((item, idx) => (
-              <motion.div
-                key={item.label}
-                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.85 + idx * 0.08 }}
-                className={idx === 2 ? 'col-span-2 sm:col-span-1' : ''}
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                  {item.label}
-                </p>
-                <p className="mt-1 font-display text-sm font-semibold text-ink">{item.value}</p>
-              </motion.div>
-            ))}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+              {HERO_FACTS.map((item, idx) => {
+                const active = activeFactId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-expanded={active}
+                    onClick={() => setActiveFactId((prev) => (prev === item.id ? null : item.id))}
+                    className={`rounded-2xl border px-3.5 py-3 text-left transition active:scale-[0.98] ${
+                      idx === 2 ? 'col-span-2 sm:col-span-1' : ''
+                    } ${
+                      active
+                        ? 'border-orange-500/50 bg-orange-50/80 shadow-sm'
+                        : 'border-transparent bg-white/55 hover:border-orange-500/30 hover:bg-white'
+                    }`}
+                  >
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                      {item.label}
+                    </p>
+                    <p className="mt-1 font-display text-sm font-semibold text-ink">
+                      {item.value}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              {activeFactId && (
+                <motion.p
+                  key={activeFactId}
+                  initial={reducedMotion ? undefined : { opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className="mt-3 rounded-2xl border border-orange-500/25 bg-white/85 px-4 py-2.5 font-mono text-[11px] leading-relaxed text-ink shadow-sm backdrop-blur-md"
+                >
+                  {HERO_FACTS.find((f) => f.id === activeFactId)?.detail}
+                </motion.p>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
 

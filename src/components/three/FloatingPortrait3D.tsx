@@ -12,6 +12,14 @@ interface FloatingPortrait3DProps {
 
 const NAME_TOKENS = PROFILE.name.split(' ');
 
+type PortraitMood = 'studio' | 'ember' | 'mono';
+
+const MOOD_OPTIONS: { id: PortraitMood; label: string; dot: string }[] = [
+  { id: 'studio', label: 'Studio', dot: 'bg-orange-500' },
+  { id: 'ember', label: 'Ember', dot: 'bg-amber-500' },
+  { id: 'mono', label: 'Mono', dot: 'bg-ink' },
+];
+
 export function FloatingPortrait3D({
   heroPointer = { x: 0, y: 0 },
   onPointerOffset,
@@ -31,6 +39,7 @@ export function FloatingPortrait3D({
   const [loadFailed, setLoadFailed] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [pulseKey, setPulseKey] = useState(0);
+  const [mood, setMood] = useState<PortraitMood>('studio');
 
   useEffect(() => {
     return () => {
@@ -195,9 +204,13 @@ export function FloatingPortrait3D({
       {/* Breathing Warm Studio Aura Halo */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -inset-6 top-16 rounded-full bg-gradient-to-tr from-orange-500/28 via-orange-300/20 to-transparent blur-3xl ${
-          reducedMotion ? '' : 'animate-halo-pulse'
-        }`}
+        className={`pointer-events-none absolute -inset-6 top-16 rounded-full blur-3xl transition-colors duration-500 ${
+          mood === 'ember'
+            ? 'bg-gradient-to-tr from-orange-600/40 via-amber-400/30 to-transparent'
+            : mood === 'mono'
+              ? 'bg-gradient-to-tr from-ink/20 via-stone-400/15 to-transparent'
+              : 'bg-gradient-to-tr from-orange-500/28 via-orange-300/20 to-transparent'
+        } ${reducedMotion ? '' : 'animate-halo-pulse'}`}
       />
 
       {/* Slowly Orbiting Background Architectural Ring */}
@@ -256,9 +269,9 @@ export function FloatingPortrait3D({
               src={activePhotoSrc}
               alt={`${PROFILE.name} portrait`}
               onError={() => setLoadFailed(true)}
-              className={`h-full w-full object-cover object-top will-change-transform ${
+              className={`h-full w-full object-cover object-top transition-all duration-500 will-change-transform ${
                 reducedMotion ? '' : 'animate-photo-breath'
-              }`}
+              } ${mood === 'mono' ? 'grayscale contrast-105' : mood === 'ember' ? 'saturate-110 contrast-[1.03]' : ''}`}
             />
           ) : (
             <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-ink via-[#1C1B1A] to-[#2B1D17] p-7 pb-10 text-canvas">
@@ -418,6 +431,39 @@ export function FloatingPortrait3D({
           <span className="font-mono text-[9px] font-medium uppercase tracking-widest text-ink sm:text-[10px]">
             3D Depth Stage
           </span>
+        </div>
+      </div>
+
+      {/* Compact Mobile-Friendly Portrait Lighting Mode Switcher */}
+      <div
+        className="relative z-20 mt-9 flex items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          role="radiogroup"
+          aria-label="Portrait lighting style"
+          className="glass-panel inline-flex items-center gap-1 rounded-full p-1 shadow-sm"
+        >
+          {MOOD_OPTIONS.map((opt) => {
+            const active = mood === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setMood(opt.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider transition ${
+                  active
+                    ? 'bg-ink text-white shadow-sm'
+                    : 'text-muted hover:bg-black/5 hover:text-ink'
+                }`}
+              >
+                <span className={`h-2 w-2 rounded-full ${opt.dot}`} />
+                {opt.label}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
