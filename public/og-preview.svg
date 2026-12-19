@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF8F5"/>
+  <circle cx="960" cy="210" r="240" fill="#FF5A1F" fill-opacity="0.14"/>
+  <circle cx="960" cy="210" r="140" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="6 8"/>
+  <rect x="80" y="88" width="12" height="12" rx="6" fill="#FF5A1F"/>
+  <text x="108" y="100" fill="#121212" font-family="system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="4">ASSEES AHAMED A — DEVELOPER PORTFOLIO</text>
+  <text x="80" y="255" fill="#121212" font-family="system-ui, sans-serif" font-size="68" font-weight="700">Building Ideas Into</text>
+  <text x="80" y="340" fill="#FF5A1F" font-family="system-ui, sans-serif" font-size="68" font-weight="700">Intelligent Digital</text>
+  <text x="80" y="425" fill="#121212" font-family="system-ui, sans-serif" font-size="68" font-weight="700">Experiences.</text>
+  <text x="80" y="510" fill="#57534E" font-family="system-ui, sans-serif" font-size="26">Computer Science &amp; Engineering · AI/ML · Full-Stack Systems</text>
+</svg>
