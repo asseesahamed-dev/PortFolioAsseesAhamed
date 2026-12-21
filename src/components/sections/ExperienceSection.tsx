@@ -1,5 +1,6 @@
 import { Briefcase, Calendar, Cloud, MapPin } from 'lucide-react';
 import { EXPERIENCES } from '../../data/portfolio';
+import { GatherText } from '../motion/GatherText';
 import { SectionHeading } from '../motion/SectionHeading';
 
 export function ExperienceSection() {
@@ -12,19 +13,20 @@ export function ExperienceSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <SectionHeading index="07" label="Experience" icon={Briefcase} />
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              Industry practice &amp;{' '}
-              <span className="font-serif italic font-normal text-orange-500">
-                cloud web delivery
-              </span>
-              .
-            </h2>
+            <GatherText
+              as="h2"
+              text="Industry practice & cloud web delivery."
+              accent="cloud web delivery"
+              className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl"
+            />
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Practical internship timeline with editable achievement slots reserved for verified
-            project outcomes.
-          </p>
+          <GatherText
+            as="p"
+            text="Practical internship timeline with editable achievement slots reserved for verified project outcomes."
+            delay={0.12}
+            className="max-w-md text-sm leading-relaxed text-muted"
+          />
         </div>
 
         <div className="mt-14 space-y-8">

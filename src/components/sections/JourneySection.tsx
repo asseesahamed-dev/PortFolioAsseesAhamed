@@ -8,6 +8,7 @@ import {
   useIsMobileViewport,
   useReducedMotionPreference,
 } from '../../hooks/useReducedMotionPreference';
+import { GatherText } from '../motion/GatherText';
 import { SectionHeading } from '../motion/SectionHeading';
 import {
   JourneyTraveler3D,
@@ -153,16 +154,20 @@ export function JourneySection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <SectionHeading index="05" label="Education & Journey" icon={GraduationCap} />
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              An academic &amp; technical{' '}
-              <span className="font-serif italic font-normal text-orange-500">progression</span>.
-            </h2>
+            <GatherText
+              as="h2"
+              text="An academic & technical progression."
+              accent="progression"
+              className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl"
+            />
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Scroll down to follow the 3D traveler hopping milestone by milestone—and scroll back up
-            to smoothly rewind each step.
-          </p>
+          <GatherText
+            as="p"
+            text="Scroll down to follow the 3D traveler hopping milestone by milestone—and scroll back up to smoothly rewind each step."
+            delay={0.12}
+            className="max-w-md text-sm leading-relaxed text-muted"
+          />
         </div>
 
         {/* Dedicated left lane keeps the 3D character clear of card text, dates & badges */}

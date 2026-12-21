@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Compass } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ABOUT_PILLARS, PROFILE } from '../../data/portfolio';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
+import { GatherText } from '../motion/GatherText';
 import { SectionHeading } from '../motion/SectionHeading';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -115,20 +116,13 @@ export function AboutSection() {
           </span>
         </div>
 
-        {/* Large Editorial Statement */}
-        <motion.h2
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.55 }}
+        {/* Large Editorial Statement (gathers word-by-word on scroll & tap) */}
+        <GatherText
+          as="h2"
+          text="Turning curiosity in computer science into software that listens, reasons, and scales cleanly."
+          accent="computer science"
           className="mt-6 max-w-4xl font-display text-3xl font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl"
-        >
-          Turning curiosity in{' '}
-          <span className="font-serif italic font-normal text-orange-500">
-            computer science
-          </span>{' '}
-          into software that listens, reasons, and scales cleanly.
-        </motion.h2>
+        />
 
         {/* Asymmetrical Interactive Storytelling Layout */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-10">

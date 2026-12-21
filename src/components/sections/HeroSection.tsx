@@ -5,6 +5,7 @@ import { ArrowDownRight, Check, Download, Mail, Share2, Sparkles } from 'lucide-
 import { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../../data/portfolio';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
+import { GatherText } from '../motion/GatherText';
 import { MagneticButton } from '../motion/MagneticButton';
 import { FloatingPortrait3D } from '../three/FloatingPortrait3D';
 import { HeroBackdropScene } from '../three/HeroBackdropScene';
@@ -209,15 +210,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             })}
           </h1>
 
-          {/* Staggered Supporting Text Reveal */}
-          <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          {/* Interactive Word-Gather Supporting Text */}
+          <GatherText
+            as="p"
+            text={PROFILE.heroSubheadline}
+            delay={0.42}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
-          >
-            {PROFILE.heroSubheadline}
-          </motion.p>
+          />
 
           {/* Interactive Action Row */}
           <motion.div

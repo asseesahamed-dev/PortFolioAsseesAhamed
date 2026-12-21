@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { PROFILE, PROJECTS } from '../../data/portfolio';
 import type { ProjectItem } from '../../types/portfolio';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
+import { GatherText } from '../motion/GatherText';
 import { SectionHeading } from '../motion/SectionHeading';
 import { ProjectStage3D } from '../three/ProjectStage3D';
 
@@ -66,14 +67,19 @@ function ProjectProductFrame({
           <span className="font-mono text-[11px] text-muted">{project.category}</span>
         </div>
 
-        <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          {project.title}
-        </h3>
+        <GatherText
+          as="h3"
+          text={project.title}
+          className="mt-4 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+        />
         <p className="mt-1 font-serif text-lg italic text-orange-600">{project.subtitle}</p>
 
-        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-          {project.description}
-        </p>
+        <GatherText
+          as="p"
+          text={project.description}
+          delay={0.08}
+          className="mt-4 text-sm leading-relaxed text-muted sm:text-base"
+        />
 
         {/* Tech Stack */}
         <div className="mt-5 flex flex-wrap gap-2">
@@ -158,19 +164,20 @@ export function ProjectShowcaseSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <SectionHeading index="04" label="Project Showcase" icon={Layers} />
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              Engineered builds across{' '}
-              <span className="font-serif italic font-normal text-orange-500">
-                AI, signal &amp; SQL tooling
-              </span>
-              .
-            </h2>
+            <GatherText
+              as="h2"
+              text="Engineered builds across AI, signal & SQL tooling."
+              accent="AI, signal & SQL tooling"
+              className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl"
+            />
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Interactive 3D product showcases presenting real architecture, stack decisions, and
-            verified capabilities—without invented metrics.
-          </p>
+          <GatherText
+            as="p"
+            text="Interactive 3D product showcases presenting real architecture, stack decisions, and verified capabilities—without invented metrics."
+            delay={0.12}
+            className="max-w-md text-sm leading-relaxed text-muted"
+          />
         </div>
 
         <div className="mt-14 space-y-10">

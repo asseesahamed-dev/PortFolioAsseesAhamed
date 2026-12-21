@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Atom, Cpu, Database, Globe, Terminal, Wrench } from 'lucide-react';
 import { useState } from 'react';
 import { SKILL_GROUPS } from '../../data/portfolio';
+import { GatherText } from '../motion/GatherText';
 import { SectionHeading } from '../motion/SectionHeading';
 import { TechnicalUniverseScene } from '../three/TechnicalUniverseScene';
 
@@ -25,19 +26,20 @@ export function TechnicalUniverseSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <SectionHeading index="03" label="Technical Universe" icon={Cpu} />
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              An interactive constellation of{' '}
-              <span className="font-serif italic font-normal text-orange-500">
-                core technologies
-              </span>
-              .
-            </h2>
+            <GatherText
+              as="h2"
+              text="An interactive constellation of core technologies."
+              accent="core technologies"
+              className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl"
+            />
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Select any orbital domain in the 3D scene or filter bar to inspect technologies across
-            systems programming, full-stack web, databases, and applied AI.
-          </p>
+          <GatherText
+            as="p"
+            text="Select any orbital domain in the 3D scene or filter bar to inspect technologies across systems programming, full-stack web, databases, and applied AI."
+            delay={0.12}
+            className="max-w-md text-sm leading-relaxed text-muted"
+          />
         </div>
 
         {/* Category Orbit Pills */}

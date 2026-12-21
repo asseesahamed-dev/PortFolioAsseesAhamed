@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { PROFILE } from '../../data/portfolio';
+import { GatherText } from '../motion/GatherText';
 import { MagneticButton } from '../motion/MagneticButton';
 import { SectionHeading } from '../motion/SectionHeading';
 import { ContactRobotScene } from '../three/ContactRobotScene';
@@ -177,12 +178,13 @@ export function ContactSection() {
           <div className="space-y-8 lg:col-span-6">
             <div>
               <SectionHeading index="08" label="Let's Connect" icon={Mail} dark />
-              <h2 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
-                Have an Interesting Problem?{' '}
-                <span className="font-serif italic font-normal text-orange-400">
-                  Let&apos;s Build Something.
-                </span>
-              </h2>
+              <GatherText
+                as="h2"
+                text="Have an Interesting Problem? Let's Build Something."
+                accent="Let's Build Something."
+                accentClassName="font-serif italic font-normal text-orange-400"
+                className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl"
+              />
             </div>
 
             <ContactRobotScene onFocusMessageForm={handleFocusMessageForm} />

@@ -5,6 +5,7 @@ import { resolveAsset } from '../../data/assets';
 import { CERTIFICATIONS } from '../../data/portfolio';
 import type { CertificationItem } from '../../types/portfolio';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
+import { GatherText } from '../motion/GatherText';
 import { SectionHeading } from '../motion/SectionHeading';
 
 const CATEGORIES = ['All', 'Languages', 'AI Systems'] as const;
@@ -140,13 +141,12 @@ export function CertificationsSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <SectionHeading index="06" label="Certifications & Achievements" icon={Award} />
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              Verified foundations &amp;{' '}
-              <span className="font-serif italic font-normal text-orange-500">
-                continuous credentials
-              </span>
-              .
-            </h2>
+            <GatherText
+              as="h2"
+              text="Verified foundations & continuous credentials."
+              accent="continuous credentials"
+              className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl"
+            />
           </div>
 
           <div className="flex flex-wrap gap-2">
